@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Independence Day Celebration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: #000;
+  color: white;
+}
+
+/* Landing Screen */
+#landing {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(270deg, orange, white, green);
+  background-size: 600% 600%;
+  animation: gradientShift 8s ease infinite, zoomPulse 6s ease-in-out infinite;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+#landing h1 {
+  font-size: 2em;
+  text-align: center;
+  margin: 20px;
+  color: #fff;
+  text-shadow: 0 0 10px #000;
+}
+#revealBtn {
+  padding: 15px 30px;
+  font-size: 1.2em;
+  background: #ff6600;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  color: white;
+  box-shadow: 0 0 15px #ff6600;
+  animation: glowPulse 1.5s infinite;
+}
+#revealBtn:hover {
+  box-shadow: 0 0 25px #ff6600;
+}
+
+@keyframes gradientShift {
+  0% {background-position:0% 50%}
+  50% {background-position:100% 50%}
+  100% {background-position:0% 50%}
+}
+@keyframes zoomPulse {
+  0%, 100% {transform: scale(1);}
+  50% {transform: scale(1.05);}
+}
+@keyframes glowPulse {
+  0%, 100% {box-shadow: 0 0 15px #ff6600;}
+  50% {box-shadow: 0 0 30px #ffaa33;}
+}
+
+/* Celebration Screen */
+#celebration {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, #1a0033, #000033);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 20px;
+  position: relative;
+}
+
+#celebration h1 {
+  font-size: 2em;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 0 20px #ff6600, 0 0 40px #ffffff, 0 0 60px #00cc44;
+  animation: disco 3s linear infinite;
+}
+@keyframes disco {
+  0% {color: orange;}
+  33% {color: white;}
+  66% {color: green;}
+  100% {color: orange;}
+}
+
+#flag {
+  max-width: 80%;
+  border-radius: 10px;
+  margin: 15px 0;
+  animation: flagPulse 4s ease-in-out infinite;
+  box-shadow: 0 0 20px orange, 0 0 40px white, 0 0 60px green;
+}
+@keyframes flagPulse {
+  0%, 100% {transform: scale(1);}
+  50% {transform: scale(1.03);}
+}
+
+/* Greeting */
+#greeting {
+  font-size: 1.4em;
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 15px;
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #fff;
+}
+
+/* Inputs & Buttons */
+input, textarea {
+  background: rgba(255,255,255,0.1);
+  border: 2px solid #00cc44;
+  border-radius: 8px;
+  padding: 8px;
+  color: white;
+  margin: 5px;
+  width: 80%;
+}
+button, a {
+  display: inline-block;
+  text-decoration: none;
+  margin: 8px;
+  padding: 10px 20px;
+  border-radius: 25px;
+  color: white;
+  cursor: pointer;
+}
+.gift-button {
+  background: linear-gradient(45deg, orange, green);
+  box-shadow: 0 0 15px orange;
+}
+.whatsapp-button {
+  background: #25D366;
+  box-shadow: 0 0 15px #25D366;
+}
+.whatsapp-button:hover {
+  box-shadow: 0 0 25px #25D366;
+}
+</style>
+</head>
+<body>
+
+<!-- Landing Screen -->
+<div id="landing">
+  <h1>Special Independence Day message waiting for you</h1>
+  <button id="revealBtn">Click to Reveal</button>
+</div>
+
+<!-- Celebration Screen -->
+<div id="celebration" style="display:none;">
+  <h1>🇮🇳 Happy Independence Day 🇮🇳</h1>
+  <img id="flag" src="flag.gif" alt="Indian Flag">
+  <div id="greeting"></div>
+
+  <input type="text" id="nameInput" placeholder="Enter your name">
+  <textarea id="msgInput" placeholder="Type your message"></textarea>
+  
+  <!-- 🔥🔥 PASTE YOUR AMAZON AFFILIATE LINK BELOW 🔥🔥 -->
+  <a href="https://amzn.to/3UfruTS" target="_blank" class="gift-button">🎁 Special Independence Gifts 🎁 👇</a>
+  
+  <a id="whatsappShare" class="whatsapp-button" href="#">📱 Share on WhatsApp</a>
+</div>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<script>
+function getParam(p) {
+  return new URLSearchParams(window.location.search).get(p);
+}
+
+document.getElementById('revealBtn').addEventListener('click', function() {
+  // Play music
+  const music = document.getElementById('bgMusic');
+  music.play();
+  
+  // Fade out landing
+  document.getElementById('landing').style.transition = 'opacity 1s';
+  document.getElementById('landing').style.opacity = 0;
+  setTimeout(() => {
+    document.getElementById('landing').style.display = 'none';
+    document.getElementById('celebration').style.display = 'flex';
+    updateGreeting();
+  }, 1000);
+});
+
+function updateGreeting() {
+  let name = getParam('name') || document.getElementById('nameInput').value || "Someone";
+  let msg = getParam('msg') || document.getElementById('msgInput').value || "aapko Independence Day ki shubhkamnayein";
+  document.getElementById('greeting').innerHTML = `<b style="color:orange;">${name}</b> ki taraf se: ${msg}`;
+  
+  // Update WhatsApp link
+  let shareURL = `${location.origin}${location.pathname}?name=${encodeURIComponent(name)}&msg=${encodeURIComponent(msg)}`;
+  document.getElementById('whatsappShare').href = `https://wa.me/?text=${encodeURIComponent(name + " ki taraf se: " + msg + " " + shareURL)}`;
+}
+
+document.getElementById('nameInput').addEventListener('input', updateGreeting);
+document.getElementById('msgInput').addEventListener('input', updateGreeting);
+
+// Auto show greeting from URL if present
+if(getParam('name') || getParam('msg')) {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('celebration').style.display = 'flex';
+  updateGreeting();
+}
+</script>
+</body>
+</html>
+<script type='text/javascript' src='//pl27410644.profitableratecpm.com/6b/5f/41/6b5f4188a2a2b99f6c738e8fcf3296fa.js'></script>
